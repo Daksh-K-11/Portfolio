@@ -5,7 +5,8 @@ const reduceMotion = () =>
 
 /** Animates from 0 to `target` once `start` is true. */
 export function useCountUp(target: number, start: boolean, durationMs = 1800) {
-  const [value, setValue] = useState(0);
+  // Prerendered HTML (no window) shows the final number, so crawlers read the real value; browsers animate from 0.
+  const [value, setValue] = useState(() => (typeof window === "undefined" ? target : 0));
   useEffect(() => {
     if (!start) return;
     if (reduceMotion()) return setValue(target);

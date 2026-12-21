@@ -48,6 +48,7 @@ export const Reveal: React.FC<{
   return (
     <Tag
       ref={ref}
+      data-reveal=""
       className={`transition-[opacity,transform,filter] duration-1000 ease-out-expo motion-reduce:transition-none ${
         inView ? "opacity-100 translate-x-0 translate-y-0 scale-100 blur-0" : `opacity-0 blur-[3px] ${hidden[direction]}`
       } ${className}`}

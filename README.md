@@ -52,6 +52,19 @@ Done entirely from the Google Cloud console, connected to this GitHub repo so pu
 4. Make sure every address the site is served from (custom domain, `www`, and the `*.netlify.app` address if you use
    it) is listed in the API's `ALLOWED_ORIGINS` variable (Cloud Run → `portfolio-api` → Edit & deploy new revision → Variables & Secrets).
 
+## Readable by bots, AI assistants and scripts
+`npm run build` runs [`frontend/scripts/prerender.mjs`](frontend/scripts/prerender.mjs) after Vite. It renders `/` and `/resume` to full HTML
+(crawlers and link previews that don't run JavaScript see every section) and generates, from `profile.ts`:
+
+| URL | For |
+| --- | --- |
+| `/llms.txt` | AI assistants ([llmstxt.org](https://llmstxt.org)): a short guide with links |
+| `/llms-full.txt`, `/resume.md` | the complete profile as markdown |
+| `/profile.json` | scripts and tools: experience, clients, projects, skills, achievements (CORS open) |
+| `/sitemap.xml` | search engines, with today's date |
+
+Every page also carries schema.org JSON-LD (Person, ProfilePage, each project). `robots.txt` welcomes search and AI crawlers by name.
+
 ## Nice touches worth knowing
 - `Ctrl/⌘ + K` opens a command palette (jump to sections/projects, copy email, download résumé, switch theme).
 - Light/dark themes, reduced-motion support, skip link, focus management in the form.

@@ -30,28 +30,14 @@
     <meta name="twitter:description" content="National winner of Smart India Hackathon 2024. I build AI that ships." />
     <meta name="twitter:image" content="https://dakshk.tech/og-image.png" />
 
-    <!-- Structured data: helps search engines show a rich result for your name -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Daksh Khinvasara",
-        "url": "https://dakshk.tech/",
-        "image": "https://dakshk.tech/og-image.png",
-        "jobTitle": "AI & Full-Stack Engineer",
-        "email": "mailto:khinvasara.daksh@gmail.com",
-        "address": { "@type": "PostalAddress", "addressLocality": "Chennai", "addressCountry": "IN" },
-        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Rajalakshmi Engineering College" },
-        "award": ["Smart India Hackathon 2024 · National Winner", "Hackmageddon 2024 · 1st Place", "Codeathon 2.0 · 1st Place"],
-        "knowsAbout": ["Machine Learning", "Computer Vision", "Deep Learning", "AI Agents", "Model Context Protocol", "Flutter", "React", "Django", "FastAPI"],
-        "sameAs": [
-          "https://www.linkedin.com/in/daksh-khinvasara/",
-          "https://github.com/Daksh-K-11",
-          "https://leetcode.com/u/daksh1105/",
-          "https://www.geeksforgeeks.org/profile/khinvasaywyg"
-        ]
-      }
-    </script>
+    <!-- Structured data (schema.org Person, ProfilePage, projects): generated from src/data/profile.ts at build time -->
+    <!--app-jsonld-->
+
+    <!-- Machine-readable versions of this site, for AI assistants, crawlers and scripts -->
+    <link rel="alternate" type="text/markdown" href="/resume.md" title="Profile and résumé (markdown)" />
+    <link rel="alternate" type="application/json" href="/profile.json" title="Profile (JSON)" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+    <link rel="author" href="/llms.txt" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -71,13 +57,8 @@
   </head>
 
   <body>
-    <noscript>
-      <div style="font-family: system-ui; padding: 2rem; max-width: 40rem; margin: auto">
-        <h1>Daksh Khinvasara: AI &amp; Full-Stack Engineer</h1>
-        <p>National winner of Smart India Hackathon 2024. Email: khinvasara.daksh@gmail.com</p>
-        <p><a href="/Daksh_Khinvasara_Resume.pdf">Download resume (PDF)</a></p>
-      </div>
-    </noscript>
+    <!-- The page is prerendered, so it reads fine without JavaScript; just skip the scroll-in animations. -->
+    <noscript><style>[data-reveal]{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

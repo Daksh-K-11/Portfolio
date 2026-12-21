@@ -1,4 +1,40 @@
+# dakshk.tech: everyone is welcome, including AI assistants and search/answer engines.
+# Machine-readable versions of this site:
+#   /llms.txt       short guide for language models (https://llmstxt.org)
+#   /llms-full.txt  the complete profile as markdown (same as /resume.md)
+#   /profile.json   structured JSON (experience, projects, skills, achievements, links)
+#   /resume.md      résumé as markdown;  /Daksh_Khinvasara_Resume.pdf  as PDF
+
 User-agent: *
+Allow: /
+Disallow: /api/
+
+# Named explicitly so no default block applies to them.
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: DuckDuckBot
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: Google-Extended
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: anthropic-ai
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: CCBot
+User-agent: Meta-ExternalAgent
+User-agent: Amazonbot
+User-agent: cohere-ai
+User-agent: LinkedInBot
+User-agent: Twitterbot
+User-agent: facebookexternalhit
+User-agent: Slackbot
+User-agent: Discordbot
+User-agent: WhatsApp
 Allow: /
 
 Sitemap: https://dakshk.tech/sitemap.xml
