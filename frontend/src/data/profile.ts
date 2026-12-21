@@ -40,7 +40,7 @@ export const profile = {
   intro:
     "National winner of Smart India Hackathon 2024. I take computer vision, deep learning and AI agents from notebook to product: the model, the secure API behind it and the Flutter or React app people actually use.",
   summary:
-    "AI & Data Science undergraduate (CGPA 8.6) and national winner of Smart India Hackathon 2024. Builds end-to-end AI products, from computer-vision pipelines and multi-agent systems to the Flutter, React and FastAPI apps that put them in users' hands. Currently building live algorithmic-trading strategies at Nijanand Tech; previously shipped a production Flutter app at WeDigiStudio and live websites for clients in media, finance and diamond certification.",
+    "AI & Data Science undergraduate (CGPA 8.6) and national winner of Smart India Hackathon 2024. Builds end-to-end AI products, from computer-vision pipelines and multi-agent systems to the Flutter, React and FastAPI apps that put them in users' hands. Built live algorithmic-trading strategies at Nijanand Tech and a production Flutter app at WeDigiStudio, and ships live websites for clients in media, finance and diamond certification.",
   socials: {
     linkedin: "https://www.linkedin.com/in/daksh-khinvasara/",
     github: "https://github.com/Daksh-K-11/",
@@ -60,7 +60,7 @@ export type Experience = {
   role: string;
   org: string;
   orgNote?: string;
-  period: string;
+  period?: string;
   location?: string;
   kind: "Internship" | "Freelance";
   current?: boolean;
@@ -77,19 +77,18 @@ export const experience: Experience[] = [
     role: "AI Intern",
     org: "Nijanand Tech",
     orgNote: "Algorithmic trading",
-    period: "2026 – Present",
+    period: "Dec 2025 – May 2026",
     location: "Bengaluru",
     kind: "Internship",
-    current: true,
     summary: "Builds and runs algorithmic trading strategies and the market tooling behind them.",
     bullets: [
-      "Implemented live algorithmic strategies for Indian F&O, including grid, straddle, strangle and arbitrage, now running on live market data and being paper-traded and evaluated",
+      "Implemented live algorithmic strategies for Indian F&O, including grid, straddle, strangle and arbitrage, run on live market data and paper-traded for evaluation",
       "Built a futures calendar-spread scanner that ranks every NSE F&O futures pair by annualised yield, with a FastAPI back end and a React + TypeScript dashboard",
       "Automated the daily Zerodha Kite login and token refresh with scheduled jobs, and batched live quotes across the entire NFO futures universe",
       "Automated recurring market-data collection with Selenium",
     ],
     metrics: [
-      { value: "4+", label: "strategy families live" },
+      { value: "4+", label: "strategy families built" },
       { value: "All", label: "NFO futures pairs scanned" },
       { value: "0", label: "manual logins a day" },
     ],
@@ -108,10 +107,9 @@ export const experience: Experience[] = [
     stack: ["Flutter", "Dart"],
   },
   {
-    role: "Freelance Full-Stack Developer",
+    role: "Freelance Developer",
     org: "Independent",
     orgNote: "Clients in India and Canada",
-    period: "Oct 2024 – Present",
     kind: "Freelance",
     summary: "Websites and apps for businesses, owned end to end.",
     bullets: [
@@ -231,7 +229,7 @@ export const projects: Project[] = [
     slug: "classtrack",
     title: "ClassTrack",
     tagline: "The campus platform that won Smart India Hackathon 2024, now usable by AI assistants",
-    period: "2024 – present",
+    period: "2024",
     featured: true,
     badge: "SIH 2024 Winner",
     cover: classtrackCover,
@@ -256,7 +254,7 @@ export const projects: Project[] = [
     slug: "inventory-agents",
     title: "AI Inventory Platform",
     tagline: "Multi-branch inventory that Claude can run from a single prompt",
-    period: "Dec 2024 – 2026",
+    period: "2025",
     featured: true,
     cover: inventoryCover,
     description:

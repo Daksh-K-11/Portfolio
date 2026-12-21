@@ -12,7 +12,7 @@ import { profile, experience, projects, education } from "@/data/profile";
 // Condensed bullets per experience entry, keyed by org (same order as profile.experience).
 const expBullets: Record<string, string[]> = {
   "Nijanand Tech": [
-    "Built algo-trading strategies for F&O (grid, straddle, strangle, arbitrage and more), now paper-trading on live market data",
+    "Built algo-trading strategies for F&O (grid, straddle, strangle, arbitrage and more), paper-traded on live market data",
     "Built a futures calendar-spread scanner ranking every NFO pair by annualised yield (FastAPI + React/TypeScript dashboard)",
     "Automated daily Zerodha Kite login and token refresh with scheduled jobs; batched live quotes across all NFO futures",
   ],
@@ -30,7 +30,7 @@ const resumeProjects: { slug: string; stack: string; when: string; bullets: stri
   {
     slug: "classtrack",
     stack: "Django REST, React, Flutter, FastMCP, InsightFace, YOLO, Gemini",
-    when: "2024 – present",
+    when: "2024",
     bullets: [
       "Face-recognition attendance that identifies a full class of ~30 students in one camera frame from a single enrolment photo each: 99% accurate, live for 200+ students, saving ~5 min per class",
       "Built an MCP server exposing 46 role-filtered tools over OAuth 2.1 + PKCE, so Claude and ChatGPT act as the signed-in user without ever seeing a password; every call is audited",
@@ -41,7 +41,7 @@ const resumeProjects: { slug: string; stack: string; when: string; bullets: stri
   {
     slug: "inventory-agents",
     stack: "MCP, Claude, multi-agent LLMs, RAG, ARIMA, Django REST, Flutter",
-    when: "Dec 2024 – 2026",
+    when: "2025",
     bullets: [
       "MCP server lets Claude run multi-step operations (create products, transfer stock between branches, run forecasts) from a single prompt; 1,000+ products tracked",
       "8 cooperating AI agents handle demand forecasting, supplier choice, purchase orders, anomaly detection and cost control",
@@ -176,7 +176,7 @@ const Resume = () => {
           <p className="text-pretty">
             AI and full-stack engineer and Smart India Hackathon 2024 national winner (B.Tech AI & Data Science, CGPA 8.6). Builds
             production machine learning, computer vision and generative AI systems (LLMs, RAG, AI agents, MCP) with the Python APIs and
-            React/Flutter apps around them. Building live algorithmic-trading strategies at Nijanand Tech; shipped apps for 5 clients.
+            React/Flutter apps around them. Built live algorithmic-trading strategies at Nijanand Tech; shipped apps for 5 clients.
           </p>
           </section>
 
