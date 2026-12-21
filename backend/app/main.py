@@ -5,6 +5,7 @@ On Cloud Run:  see Dockerfile (listens on $PORT).
 """
 
 import logging
+import os
 import time
 
 from fastapi import FastAPI, Request
@@ -69,7 +70,14 @@ def create_app(
         return {"ok": True, "service": "portfolio-api", "docs": "/docs", "health": "/api/health"}
 
     app.include_router(router)
-    logging.getLogger("app").info(
+    log = logging.getLogger("app")
+    # Cloud Run sets K_SERVICE. Warn loudly when the deployed service is still on local-dev defaults.
+    if s.is_production or os.environ.get("K_SERVICE"):
+        if all("localhost" in o for o in s.origins):
+            log.warning("ALLOWED_ORIGINS only lists localhost: browsers on your real site will get 'Disallowed CORS origin' (400).")
+        if app.state.mailer.provider == "console":
+            log.warning("MAIL_PROVIDER is console: contact messages are only logged, not emailed. Set the SMTP variables.")
+    log.info(
         "portfolio-api ready: mail=%s origins=%s", app.state.mailer.provider, ", ".join(s.origins)
     )
     return app

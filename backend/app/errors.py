@@ -33,7 +33,8 @@ def install_error_handlers(app: FastAPI) -> None:
             loc = [str(p) for p in err.get("loc", ()) if p != "body"]
             if err.get("type") == "json_invalid" or not loc:
                 return error_response(400, "bad_json", "Request body must be valid JSON.")
-            fields.setdefault(loc[0], err.get("msg", "Invalid value"))
+            msg = "This field is required" if err.get("type") == "missing" else err.get("msg", "Invalid value")
+            fields.setdefault(loc[0], msg)
         return error_response(400, "validation_error", "Please fix the highlighted fields.", fields=fields)
 
     @app.exception_handler(StarletteHTTPException)

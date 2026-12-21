@@ -84,6 +84,12 @@ def test_contact_validation_returns_field_messages(client: TestClient, mailer: C
     assert mailer.outbox == []
 
 
+def test_missing_fields_say_required(client: TestClient) -> None:
+    r = client.post("/api/contact", json={})
+    assert r.status_code == 400
+    assert set(r.json()["error"]["fields"].values()) == {"This field is required"}
+
+
 def test_contact_rejects_header_injection(client: TestClient) -> None:
     r = client.post("/api/contact", json={**VALID, "subject": "Hi\r\nBcc: victim@example.com"})
     assert r.status_code == 400

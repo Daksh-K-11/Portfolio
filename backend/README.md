@@ -117,6 +117,16 @@ Good to know:
 - Maximum instances 2 keeps the per-instance rate limit meaningful and caps cost.
 - Cloud Run allows outbound SMTP on ports 465/587 (only port 25 is blocked), so Gmail works as-is.
 
+### Troubleshooting
+Open `<URL>/api/health` first. It should say `"mailProvider":"smtp"`.
+- **`"mailProvider":"console"`**: the service is still on its defaults, so no variables were applied. Add them (step 3.6) with
+  **Edit & deploy new revision** and press **Deploy**. Saving without deploying a new revision changes nothing.
+- **Contact form gets 400 and the browser console shows a CORS error** ("Disallowed CORS origin" in the Network tab):
+  the site's exact address (`https://dakshk.tech`, no trailing slash) is missing from `ALLOWED_ORIGINS`.
+- **502 "couldn't be delivered"**: Gmail rejected the login. Check `SMTP_USER` and that `smtp-pass` holds an App Password
+  (not your normal password). Cloud Run → **Logs** shows the exact error.
+- **Logs show a warning at startup** about `ALLOWED_ORIGINS` or `MAIL_PROVIDER`: same fixes as above.
+
 <details><summary>Prefer the command line? (optional)</summary>
 
 ```bash
